@@ -1,0 +1,68 @@
+% Set your details here using the key-value options
+\documentclass[
+    studentname={Student Name},
+    reporttitle={UoR Thesis Template and Report Writing Guide},
+    supervisorname={Prof. Supervisor Name},
+    degreename={Doctor of Philosophy},
+    degreesubject={Computer Science},
+    department={Department of Computer Science},
+    reportkind={report},
+]{template/uor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{csquotes}
+\MakeOuterQuote{"}
+\addbibresource{references.bib}
+
+\begin{document}
+
+    \frontmatter
+
+    % Generates the Title Page based on options above
+    \makecover
+
+    % Generates the Declaration Page based on options above
+    \makedeclaration
+
+    % -------------------------------------------------------------------
+    % Abstract and Acknowledgement
+    % -------------------------------------------------------------------
+    \input{chapters/00_i_abstract}
+    \input{chapters/00_ii_acknowledgments}
+
+    % -------------------------------------------------------------------
+    % Contents, list of figures, list of tables
+    % -------------------------------------------------------------------
+    \tableofcontents
+    \listoffigures
+    \listoftables
+    \input{chapters/glossaries}
+
+    % -------------------------------------------------------------------
+    % Main Content
+    % -------------------------------------------------------------------
+    \mainmatter
+
+    \input{chapters/01_introduction}
+    \input{chapters/02_literature}
+    \input{chapters/03_methodology}
+    \input{chapters/04_results}
+    \input{chapters/05_discussion}
+    \input{chapters/06_conclusions}
+    \input{chapters/07_reflection}
+
+    % -------------------------------------------------------------------
+    % Bibliography
+    % -------------------------------------------------------------------
+    \printbibliography[title={References}]
+    \addcontentsline{toc}{chapter}{References}
+
+    % -------------------------------------------------------------------
+    % Appendices
+    % -------------------------------------------------------------------
+    \begin{appendices}
+        \input{chapters/appendix_A.tex}
+        \input{chapters/appendix_B.tex}
+    \end{appendices}
+
+\end{document}
